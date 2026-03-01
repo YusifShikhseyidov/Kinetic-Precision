@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+:root {
+  --bg-navy: #0A0F1E;
+  --neon-cyan: #00F2FF;
+  --slate-gray: #64748B;
+  --grid-line: rgba(0, 242, 255, 0.05);
+}
+
+body {
+  background-color: var(--bg-navy);
+  color: #e2e8f0;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+/* Blueprint Grid Background */
+.blueprint-grid {
+  background-image: 
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center top;
+}
+
+/* Technical crosshairs */
+.crosshair {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+}
+
+.crosshair::before, .crosshair::after {
+  content: '';
+  position: absolute;
+  background-color: var(--neon-cyan);
+}
+
+.crosshair::before {
+  top: 9px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+}
+
+.crosshair::after {
+  left: 9px;
+  top: 0;
+  height: 100%;
+  width: 2px;
+}
